@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { AppProvider } from '@/contexts/AppContext';
-import AppLayout from '@/components/AppLayout';
+import AppLayout from '@/features/app-layout';
 
 const Index: React.FC = () => {
   return (
