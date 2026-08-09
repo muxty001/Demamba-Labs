@@ -1,6 +1,7 @@
 import React from "react";
 import CTASection from "@/features/app-layout/components/CTASection";
 import { useNavigation } from "@/features/app-layout/context/navigation";
+import { services } from "@/features/app-layout/data/services";
 
 // Services Page
 const ServicesPage: React.FC = () => {
@@ -17,7 +18,7 @@ const ServicesPage: React.FC = () => {
           d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
         />
       ),
-      title: "Software & Product Development",
+      title: services[0],
       subtitle: "Custom solutions built for scale",
       description:
         "We design and build software products that solve real problems. From MVPs to enterprise applications, our development process is rooted in understanding your business needs.",
@@ -59,7 +60,7 @@ const ServicesPage: React.FC = () => {
           d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
         />
       ),
-      title: "Performance Marketing",
+      title: services[1],
       subtitle: "Data-driven campaigns that convert",
       description:
         "We run paid advertising campaigns that deliver measurable results. Our approach combines creative strategy with rigorous testing and optimization.",
@@ -101,7 +102,7 @@ const ServicesPage: React.FC = () => {
           d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
         />
       ),
-      title: "SEO & Organic Growth",
+      title: services[2],
       subtitle: "Sustainable visibility that compounds",
       description:
         "We help businesses build organic search visibility that drives qualified traffic over time. Our SEO approach focuses on technical excellence and quality content.",
@@ -140,7 +141,7 @@ const ServicesPage: React.FC = () => {
           d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
         />
       ),
-      title: "Digital Growth Strategy",
+      title: services[3],
       subtitle: "Roadmaps for sustainable growth",
       description:
         "We help businesses develop comprehensive digital strategies that align technology, marketing, and operations.",
@@ -172,6 +173,18 @@ const ServicesPage: React.FC = () => {
       ],
       color: "#8B5CF6",
     },
+    {
+      id: "masterclass",
+      icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 14l9-5-9-5-9 5 9 5zm0 0v7" />,
+      title: "Join the Masterclass & Private Group",
+      subtitle: "Learn, connect, and grow together",
+      description: "Exclusive masterclasses, practical opportunities, and a private community for ongoing support and growth.",
+      features: [
+        { title: "Expert Masterclasses", desc: "Learn directly from experienced practitioners." },
+        { title: "Private Community", desc: "Get mentorship, networking, and direct support." },
+      ],
+      color: "#7C3AED",
+    },
   ];
 
   return (
@@ -193,7 +206,33 @@ const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {detailedServices.map((service, index) => (
+      <div className="bg-[#0A1628] px-4 pb-10 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex justify-center">
+          <button
+            onClick={() => navigate("contact")}
+            className="inline-flex items-center px-6 py-3 bg-[#2563EB] hover:bg-[#1d4ed8] text-white font-medium rounded-lg transition-all duration-200 shadow-lg shadow-blue-500/25"
+          >
+            Tell us what you like to learn
+            <svg
+              className="w-4 h-4 ml-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {[...detailedServices]
+        .sort((a, b) => Number(b.id === "masterclass") - Number(a.id === "masterclass"))
+        .map((service, index) => (
         <section
           key={service.id}
           className={`py-24 ${index % 2 === 0 ? "bg-white" : "bg-gray-50"}`}
@@ -265,7 +304,7 @@ const ServicesPage: React.FC = () => {
             </div>
           </div>
         </section>
-      ))}
+        ))}
 
       <CTASection
         title="Ready to Get Started?"

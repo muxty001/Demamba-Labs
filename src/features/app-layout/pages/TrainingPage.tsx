@@ -119,6 +119,60 @@ const TrainingPage: React.FC = () => {
       ],
       color: "#EC4899",
     },
+    {
+      icon: (
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M12 14l9-5-9-5-9 5 9 5zm0 0v7m-5-4v3c3 2 7 2 10 0v-3"
+        />
+      ),
+      title: "Get Remote Jobs",
+      description:
+        "Build the skills and confidence to land remote roles and excel in interviews.",
+      duration: "4 Weeks",
+      level: "Career Boost",
+      topics: [
+        "Secure Remote jobs of atleast $2000 per-month",
+        "CV drafting",
+        "Remote job search strategy",
+        "Hands-on job Experience",
+        "CV and portfolio review",
+        "Interview preparation",
+        "Mock interview practice",
+        "Salary negotiation",
+      ],
+      color: "#0EA5E9",
+    },
+    {
+      icon: (
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M12 8c-2.21 0-4 1.34-4 3v2c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-2c0-1.66-1.79-3-4-3zm0 0V5m-3 14h6m-8 0h10"
+        />
+      ),
+      title: "Join the Masterclass & Private Group",
+      description:
+        "Receive practical opportunities, insights and resources for earning in dollars while learning with experts in an exclusive private community.",
+      duration: "Ongoing",
+      level: "All Levels",
+      topics: [
+        "Dollar-paying opportunities of $2000 per-month",
+        "We give early updates on thing that pay in dollars",
+        "Freelance platform updates",
+        "Global career insights",
+        "Remote work resources",
+        "Income growth tips",
+        "Private group & mentorship access",
+        "Exclusive learning updates",
+        "Peer networking",
+        "Direct community support",
+      ],
+      color: "#16A34A",
+    },
   ];
 
   return (

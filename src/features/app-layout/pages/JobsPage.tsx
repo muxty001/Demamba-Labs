@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const APPS_SCRIPT_WEB_APP_URL = "";
+const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx-DT-Y3bbioEmD31p7aj2bUxaqaik59YQin9skkQKIeu9TPi_C-zFAZqK4ydmdzp45/exec";
 
 const fileToBase64 = (file: File) =>
   new Promise<string>((resolve, reject) => {

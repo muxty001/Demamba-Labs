@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { services } from "@/features/app-layout/data/services";
 
 const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -22,37 +23,21 @@ const ContactPage: React.FC = () => {
   const [showBankDetails, setShowBankDetails] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const services = [
-    "Software & Product Development",
-    "Performance Marketing",
-    "SEO & Organic Growth",
-    "Digital Growth Strategy",
-    "Tech Training",
-    "Other",
-  ];
   const budgetByService: Record<string, string[]> = {
-    "Software & Product Development": [
-      "#100,000 - #250,000",
-      "#250,000 - #500,000",
-      "#500,000+",
+    "Software & Web Development": [
+      "#250,000",
     ],
-    "Performance Marketing": [
-      "#20,000 - #50,000",
-      "#50,000 - #100,000",
-      "#100,000+",
+    "Digital Marketing": [
+      "#150,000",
     ],
-    "SEO & Organic Growth": [
-      "#20,000 - #50,000",
-      "#50,000 - #100,000",
-      "#100,000+",
+    "SEO & Digital Visibility": [
+      "#250,000",
     ],
     "Digital Growth Strategy": [
-      "#35,000 - #75,000",
-      "#75,000 - #150,000",
-      "#150,000+",
+      "#100,000",
     ],
-    "Tech Training": ["#20,000 - #40,000", "#40,000 - #80,000", "#80,000+"],
-    Other: ["#20,000 - #50,000", "#50,000 - #100,000", "#100,000+"],
+    "Tech Training": ["#250,000"],
+    Other: ["#150,000"],
   };
   const budgetOptions = formData.service
     ? (budgetByService[formData.service] ?? [])
@@ -95,7 +80,13 @@ const ContactPage: React.FC = () => {
   ) => {
     const { name, value } = e.target;
     if (name === "service") {
-      setFormData((prev) => ({ ...prev, service: value, budget: "" }));
+      // Preselect the starting budget for the selected service so the form
+      // always reflects its service-to-budget mapping.
+      setFormData((prev) => ({
+        ...prev,
+        service: value,
+        budget: value ? (budgetByService[value]?.[0] ?? "") : "",
+      }));
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
     }
@@ -157,7 +148,7 @@ const ContactPage: React.FC = () => {
                       />
                     ),
                     title: "Phone",
-                    value: "+1 (555) 123-4567",
+                    value: "+2349036964201",
                   },
                   {
                     icon: (
@@ -177,7 +168,7 @@ const ContactPage: React.FC = () => {
                       </>
                     ),
                     title: "Location",
-                    value: "Dubai, UAE",
+                    value: "Portharcourt, Rivers State",
                   },
                 ].map((item) => (
                   <div key={item.title} className="flex items-start space-x-4">
@@ -337,7 +328,7 @@ const ContactPage: React.FC = () => {
                         className={`w-full px-4 py-3 rounded-lg border ${errors.service ? "border-red-300" : "border-gray-200"} focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent bg-white`}
                       >
                         <option value="">Select a service</option>
-                        {services.map((service) => (
+                        {[...services, "Other"].map((service) => (
                           <option key={service} value={service}>
                             {service}
                           </option>
